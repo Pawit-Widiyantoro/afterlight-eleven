@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111b">
+  <meta name="description" content="Afterlight Eleven: build a club, set your tactics, and take control of the match.">
+  <title>AFTERLIGHT ELEVEN — Club & Matchday</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Afterlight Eleven home">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">AFTERLIGHT <b>ELEVEN</b></span>
+      </a>
+      <div class="season-stamp"><span class="live-dot"></span> ORBIT LEAGUE <b>·</b> SEASON 04</div>
+      <div class="manager-profile">
+        <span class="manager-avatar">NW</span>
+        <span><small>HEAD COACH</small><strong>NOVA WARD</strong></span>
+        <span class="profile-chevron">⌄</span>
+      </div>
+    </header>
+
+    <div class="body-shell">
+      <aside class="side-rail">
+        <div class="club-lockup">
+          <div class="club-crest"><span>✦</span><i></i></div>
+          <div><small>YOUR CLUB</small><strong>NORTHSTAR</strong><span>ATHLETIC · EST. 2041</span></div>
+        </div>
+        <div class="rail-label">MANAGER DESK</div>
+        <nav class="rail-nav" aria-label="Game sections">
+          <button class="rail-link active" data-view="manager"><span class="nav-icon">⌂</span> Club office <span class="nav-current"></span></button>
+          <button class="rail-link" data-view="manager" data-scroll="squad"><span class="nav-icon">♙</span> First team <span class="nav-count">11</span></button>
+          <button class="rail-link" data-view="manager" data-scroll="training"><span class="nav-icon">✳</span> Training ground</button>
+          <button class="rail-link" id="nav-match"><span class="nav-icon">◉</span> Matchday <span class="nav-tag">LIVE</span></button>
+        </nav>
+        <div class="rail-bottom">
+          <div class="next-fixture-label">NEXT FIXTURE</div>
+          <div class="next-fixture">
+            <span class="fixture-crest rival-crest">V</span>
+            <div><strong>VESPER CITY</strong><small>TONIGHT · 20:00</small></div>
+            <span class="fixture-arrow">↗</span>
+          </div>
+          <div class="rail-foot"><span>AFTERLIGHT ENGINE</span><span>v1.04</span></div>
+        </div>
+      </aside>
+
+      <main class="main-stage">
+        <section id="manager-view" class="view active" aria-label="Club office">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> TUESDAY, 12 JUNE 2041 <span class="eyebrow-dot">/</span> MATCHDAY 08</div>
+              <h1>The club is <em>yours.</em></h1>
+              <p class="heading-copy">Build belief on the training ground. Prove it under the lights.</p>
+            </div>
+            <div class="record-chip"><span class="record-stars">✦ ✦ ✦</span><span><small>LEAGUE POSITION</small><b>03 <i>/ 12</i></b></span></div>
+          </div>
+
+          <div class="manager-grid">
+            <div class="manager-main">
+              <section class="fixture-hero">
+                <div class="hero-topline"><span class="live-pill"><i></i> MATCHDAY</span><span>ORBIT LEAGUE · ROUND 08</span><span class="hero-weather">◌ &nbsp; CLEAR NIGHT · 18°</span></div>
+                <div class="hero-content">
+                  <div class="hero-copy">
+                    <div class="hero-kicker">THE CITY DERBY</div>
+                    <h2>One night.<br><em>One signal.</em></h2>
+                    <p>Vesper are closing fast. Your call, Coach.</p>
+                    <div class="hero-actions"><button class="button button-primary" id="kickoff"><span>TAKE THE TOUCHLINE</span><b>↗</b></button><span class="kickoff-note">NEXT UP · 90 MINUTES</span></div>
+                  </div>
+                  <div class="versus">
+                    <div class="team-spotlight home-spotlight"><div class="large-crest home-crest">✦</div><small>HOME</small><strong>NORTHSTAR</strong></div>
+                    <div class="versus-score"><span>—</span><small>VS</small><span>—</span></div>
+                    <div class="team-spotlight"><div class="large-crest away-crest">V</div><small>AWAY</small><strong>VESPER CITY</strong></div>
+                  </div>
+                </div>
+                <div class="hero-bottomline"><span>◷ &nbsp; AURORA PARK</span><span>CAPACITY 28,400</span><span class="hero-motto">PLAY THE MOMENT <b>✦</b></span></div>
+              </section>
+
+              <section class="squad-panel panel" id="squad">
+                <div class="section-head">
+                  <div><div class="eyebrow">YOUR STARTING XI</div><h3>The <em>spine</em> of the club</h3></div>
+                  <button class="text-button" id="formation-toggle">FORMATION <b id="formation-value">4—3—3</b> <span>↻</span></button>
+                </div>
+                <div class="squad-strip" id="squad-strip"></div>
+              </section>
+            </div>
+
+            <aside class="manager-side">
+              <section class="training-panel panel" id="training">
+                <div class="panel-topline"><div class="eyebrow">BEFORE KICKOFF</div><span class="training-day">SESSION 08 <i>·</i> 01</span></div>
+                <h3>Set the <em>tone.</em></h3>
+                <p class="panel-copy">Choose one focus. Its edge carries into tonight.</p>
+                <div class="training-options">
+                  <button class="training-option selected" data-training="technique"><span class="training-icon">◎</span><span><b>First touch</b><small>Sharper finishing</small></span><i class="option-check">✓</i></button>
+                  <button class="training-option" data-training="press"><span class="training-icon">↗</span><span><b>Relentless press</b><small>Win it back sooner</small></span><i class="option-check">✓</i></button>
+                  <button class="training-option" data-training="chemistry"><span class="training-icon">✦</span><span><b>Team resonance</b><small>Start with more Pulse</small></span><i class="option-check">✓</i></button>
+                </div>
+                <button class="button button-outline training-apply" id="apply-training">APPLY SESSION <span>＋</span></button>
+                <div class="training-status" id="training-status"><span>●</span> SESSION READY · CHOOSE YOUR EDGE</div>
+              </section>
+              <section class="club-metrics panel">
+                <div class="eyebrow">CLUB TEMPERATURE <span class="temperature-value">▲ 04</span></div>
+                <div class="metric-row"><span>Morale</span><div class="metric-track"><i style="width:78%"></i></div><b>78</b></div>
+                <div class="metric-row"><span>Resonance</span><div class="metric-track resonance-track"><i style="width:64%"></i></div><b>64</b></div>
+                <div class="metric-footer"><span>TRANSFER FUND</span><b>¢ 2.4M</b><span class="fund-change">+¢120K</span></div>
+              </section>
+            </aside>
+          </div>
+          <div class="manager-footer"><span>THE ORBIT LEAGUE IS A WORLD OF ITS OWN. MAKE YOUR MARK.</span><span><b>08</b> / 24 FIXTURES</span></div>
+        </section>
+
+        <section id="match-view" class="view match-view" aria-label="Live match">
+          <div class="match-topbar">
+            <button class="back-button" id="back-to-club">← &nbsp; CLUB OFFICE</button>
+            <div class="match-title"><span class="live-dot"></span> LIVE FROM AURORA PARK</div>
+            <button class="pause-button" id="pause-match" aria-label="Pause match">Ⅱ <span>PAUSE</span></button>
+          </div>
+          <div class="match-layout">
+            <div class="match-main">
+              <div class="scoreboard">
+                <div class="score-team"><span class="score-crest home-crest">✦</span><span><small>NORTHSTAR</small><b>ATHLETIC</b></span></div>
+                <div class="score-center"><div class="score-numbers"><b id="home-score">0</b><span>:</span><b id="away-score">0</b></div><div class="match-clock"><i></i> <span id="match-clock">00′ 00″</span></div></div>
+                <div class="score-team away-score-team"><span><small>VESPER</small><b>CITY</b></span><span class="score-crest away-crest">V</span></div>
+              </div>
+              <div class="pitch-frame">
+                <canvas id="pitch" width="1000" height="520" aria-label="Soccer pitch, Northstar attacks from left to right"></canvas>
+                <div class="pitch-stamp"><span>ORBIT LEAGUE</span><b>08</b></div>
+                <div class="goal-flash" id="goal-flash"><strong>GOAL</strong><span id="goal-caption">NORTHSTAR · 68′</span></div>
+                <div class="pause-overlay" id="pause-overlay"><div class="pause-card"><span>HALF A BEAT</span><strong>Match paused</strong><button class="button button-primary" id="resume-match">RESUME MATCH ↗</button></div></div>
+              </div>
+              <div class="match-controls">
+                <div class="control-help"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>MOVE</span><span class="help-divider"></span><span class="keycap wide">SPACE</span><span>PASS / SHOOT</span><span class="help-divider"></span><span class="keycap">F</span><span>PULSE BREAK</span></div>
+                <div class="match-state-note" id="match-message">YOU’RE ON THE BALL. FIND THE SPACE.</div>
+              </div>
+            </div>
+            <aside class="match-sidebar">
+              <section class="pulse-card">
+                <div class="pulse-heading"><span class="pulse-symbol">✦</span><span><small>TEAM SIGNATURE</small><b>PULSE BREAK</b></span><span class="pulse-live" id="pulse-live">BUILDING</span></div>
+                <p>Turn club chemistry into one impossible run. Time it for the final third.</p>
+                <div class="pulse-meter"><div class="pulse-meter-fill" id="pulse-fill"></div></div>
+                <div class="pulse-meter-foot"><span id="pulse-value">18</span><span>60 TO IGNITE</span></div>
+                <button class="button button-pulse" id="pulse-button"><span>✦</span> TRIGGER PULSE <i>F</i></button>
+              </section>
+              <section class="tactics-card panel">
+                <div class="eyebrow">TOUCHLINE ORDERS</div>
+                <div class="tactic-options">
+                  <button class="tactic-option active" data-tactic="balanced"><span>◈</span><b>Balanced</b><small>Hold shape</small></button>
+                  <button class="tactic-option" data-tactic="press"><span>↗</span><b>High press</b><small>Hunt the ball</small></button>
+                  <button class="tactic-option" data-tactic="counter"><span>⇢</span><b>Counter</b><small>Break the line</small></button>
+                </div>
+                <div class="tactic-note"><span>◉</span> YOUR TACTIC CHANGES THE TEAM’S SHAPE</div>
+              </section>
+              <section class="match-event panel">
+                <div class="eyebrow">FROM THE DUGOUT</div>
+                <div class="event-content"><span class="event-avatar">NW</span><div><b id="event-title">READ THE RUN</b><p id="event-copy">Vesper’s back line is drifting. Switch the play, then attack the gap.</p></div></div>
+                <div class="event-time">COACH NOVA · JUST NOW</div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="result-view" class="view result-view" aria-label="Full time result">
+          <div class="result-orbit orbit-one"></div><div class="result-orbit orbit-two"></div>
+          <div class="result-content">
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE FINAL WHISTLE <span class="eyebrow-dot">/</span> MATCHDAY 08</div>
+            <div class="result-mark">✦</div>
+            <div class="result-kicker">FULL TIME · AURORA PARK</div>
+            <h1 id="result-headline">A night to <em>remember.</em></h1>
+            <div class="result-score">
+              <div><span class="large-crest home-crest">✦</span><small>NORTHSTAR</small><strong id="result-home-score">2</strong></div>
+              <span class="result-colon">—</span>
+              <div><span class="large-crest away-crest">V</span><small>VESPER CITY</small><strong id="result-away-score">1</strong></div>
+            </div>
+            <div class="result-summary"><span><small>POSSESSION</small><b>54%</b></span><i></i><span><small>SHOTS ON TARGET</small><b id="result-shots">06</b></span><i></i><span><small>CLUB RESONANCE</small><b class="result-positive">+08</b></span></div>
+            <div class="result-actions"><button class="button button-primary" id="continue-season">BACK TO THE CLUB <b>↗</b></button><button class="button button-quiet" id="replay-match">RUN IT BACK <span>↻</span></button></div>
+            <p class="result-note">The board remembers the choices you make. The next fixture is never the same.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="./src/main.js"></script>
+</body>
+</html>
